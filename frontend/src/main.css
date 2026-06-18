@@ -1,0 +1,332 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap'); */
+
+:root {
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --bg-dark: #0a0b10;
+  --bg-gradient: radial-gradient(circle at 50% 50%, #17182f 0%, #06070a 100%);
+  --glass-bg: rgba(22, 24, 45, 0.45);
+  --glass-bg-hover: rgba(30, 33, 62, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.16);
+  --primary-glow: rgba(99, 102, 241, 0.15);
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  
+  --accent-purple: #8b5cf6;
+  --accent-indigo: #6366f1;
+  --accent-pink: #ec4899;
+  --accent-cyan: #06b6d4;
+  --accent-green: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Ant Design Override - Dark Glass Theme */
+.ant-layout {
+  background: transparent !important;
+}
+
+.ant-layout-header {
+  background: rgba(10, 11, 16, 0.7) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ant-layout-footer {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 30px 20px !important;
+}
+
+.ant-card {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 20px !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.ant-card-head-title {
+  color: var(--text-primary) !important;
+}
+
+.ant-card:hover {
+  border-color: var(--glass-border-hover) !important;
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4), 0 0 20px 0 var(--primary-glow) !important;
+  transform: translateY(-2px);
+}
+
+/* Form inputs & controls overrides */
+.ant-form-item-label > label {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+}
+
+.ant-input, .ant-input-number, .ant-input-number-input, .ant-textarea, .ant-input-affix-wrapper {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-input:hover, .ant-input-number:hover, .ant-textarea:hover, .ant-input-affix-wrapper:hover {
+  border-color: var(--accent-indigo) !important;
+}
+
+.ant-input:focus, .ant-input-focused, .ant-input-number-focused, .ant-textarea:focus, .ant-input-affix-wrapper-focused, .ant-input-affix-wrapper:focus {
+  border-color: var(--accent-indigo) !important;
+  box-shadow: 0 0 12px var(--primary-glow) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-input-affix-wrapper > input.ant-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  padding: 0 !important;
+}
+
+.ant-input::placeholder,
+.ant-textarea::placeholder,
+.ant-input-affix-wrapper input::placeholder,
+.ant-picker-input > input::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.ant-select-selector {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: var(--accent-indigo) !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  border-color: var(--accent-indigo) !important;
+  box-shadow: 0 0 12px var(--primary-glow) !important;
+}
+
+.ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+/* Date Picker override */
+.ant-picker {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-picker:hover {
+  border-color: var(--accent-indigo) !important;
+}
+
+.ant-picker-focused {
+  border-color: var(--accent-indigo) !important;
+  box-shadow: 0 0 12px var(--primary-glow) !important;
+}
+
+.ant-picker-input > input {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.ant-picker-suffix {
+  color: var(--text-secondary) !important;
+}
+
+/* Buttons */
+.ant-btn {
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.ant-btn-primary {
+  background: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-purple) 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3) !important;
+}
+
+.ant-btn-primary:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45) !important;
+}
+
+.ant-btn-default {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-btn-default:hover {
+  border-color: var(--glass-border-hover) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+/* Dropdown / Menu overrides */
+.ant-dropdown-menu, .ant-select-dropdown, .ant-picker-dropdown {
+  background: rgba(20, 22, 40, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+.ant-dropdown-menu-item, .ant-select-item {
+  color: var(--text-secondary) !important;
+  border-radius: 8px !important;
+  margin: 2px 4px !important;
+}
+
+/* Date Picker Dropdown Text Colors (Dark numbers on light panel background) */
+.ant-picker-dropdown .ant-picker-cell-inner {
+  color: #262626 !important;
+  font-weight: 500 !important;
+}
+
+.ant-picker-dropdown .ant-picker-cell-in-view {
+  color: #262626 !important;
+}
+
+.ant-picker-dropdown .ant-picker-cell:not(.ant-picker-cell-in-view) .ant-picker-cell-inner {
+  color: #bfbfbf !important; /* disabled/inactive month dates */
+}
+
+.ant-picker-dropdown .ant-picker-header,
+.ant-picker-dropdown .ant-picker-content th {
+  color: #1f1f1f !important;
+  font-weight: 600 !important;
+}
+
+.ant-picker-dropdown .ant-picker-header button {
+  color: #8c8c8c !important;
+}
+
+.ant-picker-dropdown .ant-picker-header button:hover {
+  color: var(--accent-indigo) !important;
+}
+
+.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
+  color: #fff !important;
+  background: var(--accent-indigo) !important;
+}
+
+.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before {
+  border-color: var(--accent-indigo) !important;
+}
+
+.ant-dropdown-menu-item:hover, .ant-select-item-option-active {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+.ant-select-item-option-selected {
+  background: var(--accent-indigo) !important;
+  color: #fff !important;
+}
+
+/* Collapse / Timeline */
+.ant-collapse {
+  background: transparent !important;
+  border: none !important;
+}
+
+.ant-collapse-item {
+  border-bottom: 1px solid var(--glass-border) !important;
+  margin-bottom: 8px;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.ant-collapse-header {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.ant-collapse-content {
+  background: transparent !important;
+  border-top: 1px solid var(--glass-border) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Global Animations & Transitions */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 60%, rgba(255, 255, 255, 0.05) 80%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.glow-card:hover::after {
+  transform: translateX(100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
